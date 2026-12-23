@@ -95,7 +95,7 @@ const CreateAgreement: React.FC = () => {
 
     if (!formData.paymentAmount) {
       newErrors.paymentAmount = 'Payment amount is required';
-    } else if (isNaN(Number(formData.paymentAmount)) || Number(formData.paymentAmount) < 0) {
+    } else if (isNaN(Number(formData.paymentAmount)) || Number(formData.paymentAmount) <= 0) {
       newErrors.paymentAmount = 'Payment amount must be a valid positive number';
     }
 
