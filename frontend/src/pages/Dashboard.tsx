@@ -6,6 +6,7 @@ import '../styles/Dashboard.css';
 
 interface Agreement {
   id: number;
+  title?: string | null;
   agreement_type: string;
   recipient_name: string;
   status: string;
@@ -210,7 +211,7 @@ const Dashboard: React.FC = () => {
                 <tbody>
                   {agreements.map(agreement => (
                     <tr key={agreement.id}>
-                      <td className="title-cell">{agreement.agreement_type}</td>
+                      <td className="title-cell">{agreement.title || agreement.agreement_type}</td>
                       <td>{agreement.recipient_name}</td>
                       <td>
                         <span className={`status-badge ${getStatusClass(agreement.status)}`}>
